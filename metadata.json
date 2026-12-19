@@ -1,0 +1,6 @@
+{
+  "name": "Mahadev & Samiksha — Shubh Vivaah",
+  "description": "An interactive 3D bilingual (English & Marathi) wedding invitation for Mahadev Telange and Samiksha Waghmare, celebrating on 11 February 2027 at Savali Maruti Mandir, Sawali, Karnataka.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

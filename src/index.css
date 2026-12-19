@@ -1,0 +1,771 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", "Noto Sans Devanagari", Georgia, serif;
+  --font-body: "DM Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-marathi: "Noto Sans Devanagari", "DM Sans", sans-serif;
+
+  --color-ivory: #FCF8F2;
+  --color-ivory-warm: #F6EFE6;
+  --color-blush: #F8E5EA;
+  --color-blush-deep: #E5BAC6;
+  --color-lavender: #ECE3F5;
+  --color-lavender-deep: #C5B2DA;
+  --color-gold: #C49A45;
+  --color-gold-light: #E6CB88;
+  --color-gold-dark: #8E6B24;
+  --color-plum: #3B2230;
+  --color-plum-soft: #5E3F50;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-body);
+    color: #3B2230;
+    background-color: #261621;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Royal silk woven texture */
+.silk-canvas {
+  background:
+    radial-gradient(ellipse 110% 70% at 15% 12%, rgba(248, 224, 232, 0.92) 0%, transparent 58%),
+    radial-gradient(ellipse 100% 75% at 85% 22%, rgba(232, 221, 244, 0.88) 0%, transparent 60%),
+    radial-gradient(ellipse 120% 80% at 50% 95%, rgba(249, 235, 224, 0.95) 0%, transparent 62%),
+    linear-gradient(165deg, #FCF6F2 0%, #F7E8EE 38%, #EFE5F5 70%, #FAF3EB 100%);
+}
+
+.silk-sheen {
+  background-image:
+    repeating-linear-gradient(
+      125deg,
+      rgba(255, 255, 255, 0.18) 0px,
+      rgba(255, 255, 255, 0.18) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    repeating-linear-gradient(
+      35deg,
+      rgba(196, 154, 69, 0.04) 0px,
+      rgba(196, 154, 69, 0.04) 1px,
+      transparent 1px,
+      transparent 9px
+    );
+}
+
+/* Ambient desktop studio backdrop behind the 9:16 smartphone frame */
+.desktop-stage {
+  background:
+    radial-gradient(circle at 18% 20%, rgba(229, 186, 198, 0.24) 0%, transparent 42%),
+    radial-gradient(circle at 82% 78%, rgba(197, 178, 218, 0.24) 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(196, 154, 69, 0.12) 0%, transparent 60%),
+    linear-gradient(145deg, #21131D 0%, #2D1B2A 45%, #231624 100%);
+}
+
+/* Brushed gold foil text */
+.gold-foil-text {
+  background: linear-gradient(125deg, #7D5B1C 0%, #C49A45 32%, #EED69A 50%, #B38731 70%, #745218 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Glassmorphism editorial card */
+.silk-glass {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 252, 248, 0.84) 0%,
+    rgba(250, 240, 245, 0.72) 55%,
+    rgba(241, 234, 249, 0.78) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 18px 40px -18px rgba(72, 34, 58, 0.22),
+    0 2px 10px -2px rgba(196, 154, 69, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(196, 154, 69, 0.18);
+  border: 1px solid rgba(196, 154, 69, 0.34);
+}
+
+/* Subtle custom scrollbar inside smartphone screen */
+.invite-scroll::-webkit-scrollbar {
+  width: 3px;
+}
+.invite-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.invite-scroll::-webkit-scrollbar-thumb {
+  background: rgba(196, 154, 69, 0.28);
+  border-radius: 999px;
+}
+
+/* Shimmer & float animations */
+@keyframes goldShimmer {
+  0% {
+    background-position: -180% 0;
+  }
+  100% {
+    background-position: 180% 0;
+  }
+}
+
+.btn-gold-shimmer {
+  background: linear-gradient(
+    110deg,
+    #8E6B24 0%,
+    #C49A45 28%,
+    #EDD69E 48%,
+    #C49A45 68%,
+    #8E6B24 100%
+  );
+  background-size: 220% 100%;
+  animation: goldShimmer 4.6s linear infinite;
+}
+
+@keyframes gentleBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.animate-bob {
+  animation: gentleBob 2.4s ease-in-out infinite;
+}
+
+@keyframes sealPulse {
+  0%, 100% {
+    box-shadow:
+      0 8px 22px -6px rgba(120, 74, 24, 0.45),
+      0 0 0 0 rgba(196, 154, 69, 0.35);
+  }
+  50% {
+    box-shadow:
+      0 10px 26px -6px rgba(120, 74, 24, 0.52),
+      0 0 0 10px rgba(196, 154, 69, 0);
+  }
+}
+
+.animate-seal {
+  animation: sealPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes mapPing {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.animate-map-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mapPing 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes toastIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 12px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.animate-toast {
+  animation: toastIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 3D Page-turn transitions */
+@keyframes pageEnterForward {
+  0% {
+    opacity: 0;
+    transform: perspective(1100px) translateX(38px) rotateY(-16deg) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1100px) translateX(0) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes pageEnterBackward {
+  0% {
+    opacity: 0;
+    transform: perspective(1100px) translateX(-38px) rotateY(16deg) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1100px) translateX(0) rotateY(0deg) scale(1);
+  }
+}
+
+.animate-page-forward {
+  transform-origin: center center;
+  animation: pageEnterForward 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-page-backward {
+  transform-origin: center center;
+  animation: pageEnterBackward 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Slow royal mandala rotation */
+@keyframes mandalaSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-mandala {
+  animation: mandalaSpin 38s linear infinite;
+}
+
+@keyframes mandalaSpinReverse {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-mandala-reverse {
+  animation: mandalaSpinReverse 52s linear infinite;
+}
+
+/* Welcome golden halo pulse */
+@keyframes auraPulse {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.9;
+  }
+}
+
+.animate-aura {
+  animation: auraPulse 3.6s ease-in-out infinite;
+}
+
+/* 3D card float micro-motion */
+@keyframes float3d {
+  0%, 100% {
+    transform: translateY(0px) rotateX(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotateX(2deg);
+  }
+}
+
+.animate-float3d {
+  animation: float3d 4.2s ease-in-out infinite;
+}
+
+@keyframes soundBar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-sound-bar-1 {
+  animation: soundBar 0.9s ease-in-out infinite;
+}
+.animate-sound-bar-2 {
+  animation: soundBar 0.7s ease-in-out 0.18s infinite;
+}
+.animate-sound-bar-3 {
+  animation: soundBar 1.05s ease-in-out 0.32s infinite;
+}
+
+/* Swaying mango-leaf & marigold toran */
+@keyframes toranSway {
+  0%, 100% {
+    transform: rotate(-0.8deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(0.8deg) translateY(1.5px);
+  }
+}
+
+.animate-toran {
+  transform-origin: top center;
+  animation: toranSway 4.8s ease-in-out infinite;
+}
+
+/* Warm diya / sacred agni flame flicker */
+@keyframes flameFlicker {
+  0%, 100% {
+    transform: scaleY(1) scaleX(1) rotate(-1.5deg);
+    opacity: 0.95;
+  }
+  25% {
+    transform: scaleY(1.12) scaleX(0.92) rotate(2deg);
+    opacity: 1;
+  }
+  55% {
+    transform: scaleY(0.92) scaleX(1.06) rotate(-2.5deg);
+    opacity: 0.88;
+  }
+  80% {
+    transform: scaleY(1.08) scaleX(0.95) rotate(1deg);
+    opacity: 1;
+  }
+}
+
+.animate-flame {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: flameFlicker 1.35s ease-in-out infinite;
+}
+
+/* Royal golden light ray sweep */
+@keyframes raySpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-rays {
+  animation: raySpin 60s linear infinite;
+}
+
+/* Varmala garland gentle swing / embrace */
+@keyframes garlandLeft {
+  0%, 100% {
+    transform: translateX(0px) rotate(4deg);
+  }
+  50% {
+    transform: translateX(8px) rotate(-2deg);
+  }
+}
+
+@keyframes garlandRight {
+  0%, 100% {
+    transform: translateX(0px) rotate(-4deg);
+  }
+  50% {
+    transform: translateX(-8px) rotate(2deg);
+  }
+}
+
+.animate-garland-left {
+  transform-origin: top center;
+  animation: garlandLeft 2.8s ease-in-out infinite;
+}
+
+.animate-garland-right {
+  transform-origin: top center;
+  animation: garlandRight 2.8s ease-in-out infinite;
+}
+
+/* Golden bloom flash on opening Welcome gate */
+@keyframes goldenFlash {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  35% {
+    opacity: 0.82;
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+.animate-golden-flash {
+  animation: goldenFlash 1100ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 3D ritual pop ripple */
+@keyframes ritualPop {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(196, 154, 69, 0.55);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 0 0 12px rgba(196, 154, 69, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(196, 154, 69, 0);
+  }
+}
+
+.animate-ritual-pop {
+  animation: ritualPop 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Soft dhol beat bounce */
+@keyframes dholBounce {
+  0%, 100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.08);
+  }
+  35% {
+    transform: scale(0.98);
+  }
+  55% {
+    transform: scale(1.06);
+  }
+}
+
+.animate-dhol-bounce {
+  animation: dholBounce 0.9s ease-in-out infinite;
+}
+
+/* Sacred Ken-Burns slow breathing zoom for Ganpati Bappa cover */
+@keyframes kenBurnsSoft {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.055);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSoft 14s ease-in-out infinite;
+}
+
+/* Hanging brass temple bell gentle sway */
+@keyframes bellSwayLeft {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes bellSwayRight {
+  0%, 100% {
+    transform: rotate(4deg);
+  }
+  50% {
+    transform: rotate(-4deg);
+  }
+}
+
+.animate-bell-left {
+  transform-origin: top center;
+  animation: bellSwayLeft 3.4s ease-in-out infinite;
+}
+
+.animate-bell-right {
+  transform-origin: top center;
+  animation: bellSwayRight 3.8s ease-in-out infinite;
+}
+
+/* Romantic gentle double-beat heart pulse */
+@keyframes heartBeatSoft {
+  0%, 100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.22);
+  }
+  28% {
+    transform: scale(1.02);
+  }
+  42% {
+    transform: scale(1.16);
+  }
+  65% {
+    transform: scale(1);
+  }
+}
+
+.animate-heart-beat {
+  animation: heartBeatSoft 2.4s ease-in-out infinite;
+}
+
+/* Orbiting golden ring around wax seal */
+@keyframes orbitRingSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit-ring {
+  animation: orbitRingSpin 16s linear infinite;
+}
+
+/* Soft diagonal silk gleam sweep */
+@keyframes lightSweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.45;
+  }
+  48% {
+    opacity: 0.18;
+  }
+  70%, 100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.animate-light-sweep {
+  animation: lightSweep 6.5s ease-in-out infinite;
+}
+
+/* Floating gentle love sparkle rise */
+@keyframes sparkleFloat {
+  0%, 100% {
+    transform: translateY(0) scale(0.85);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(-7px) scale(1.18);
+    opacity: 0.95;
+  }
+}
+
+.animate-sparkle-float {
+  animation: sparkleFloat 3.1s ease-in-out infinite;
+}
+
+/* Looping GIF-style Varmala Exchange Ceremony */
+@keyframes brideArmGarland {
+  0%, 100% {
+    transform: rotate(0deg) translate(0, 0);
+  }
+  20% {
+    transform: rotate(-34deg) translate(16px, -24px);
+  }
+  38% {
+    transform: rotate(-22deg) translate(28px, -10px);
+  }
+  52% {
+    transform: rotate(-8deg) translate(12px, 0px);
+  }
+  75%, 92% {
+    transform: rotate(0deg) translate(0, 0);
+  }
+}
+
+@keyframes groomArmGarland {
+  0%, 44% {
+    transform: rotate(0deg) translate(0, 0);
+  }
+  64% {
+    transform: rotate(34deg) translate(-16px, -24px);
+  }
+  80% {
+    transform: rotate(22deg) translate(-28px, -10px);
+  }
+  92%, 100% {
+    transform: rotate(0deg) translate(0, 0);
+  }
+}
+
+@keyframes brideBow {
+  0%, 56% {
+    transform: translateX(0) rotate(0deg);
+  }
+  74%, 86% {
+    transform: translateX(4px) rotate(5deg);
+  }
+  96%, 100% {
+    transform: translateX(0) rotate(0deg);
+  }
+}
+
+@keyframes groomBow {
+  0%, 14% {
+    transform: translateX(0) rotate(0deg);
+  }
+  30%, 42% {
+    transform: translateX(-4px) rotate(-5deg);
+  }
+  54%, 100% {
+    transform: translateX(0) rotate(0deg);
+  }
+}
+
+@keyframes varmalaHeartRise {
+  0%, 30% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.6);
+  }
+  44% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.1);
+  }
+  72% {
+    opacity: 0.9;
+    transform: translateY(-14px) scale(1);
+  }
+  92%, 100% {
+    opacity: 0;
+    transform: translateY(-24px) scale(0.75);
+  }
+}
+
+@keyframes placedGarlandShowGroom {
+  0%, 34% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.75);
+  }
+  44%, 92% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0) scale(0.95);
+  }
+}
+
+@keyframes placedGarlandShowBride {
+  0%, 74% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.75);
+  }
+  84%, 96% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0) scale(0.95);
+  }
+}
+
+.animate-bride-arm {
+  transform-box: fill-box;
+  transform-origin: 20% 70%;
+  animation: brideArmGarland 4.8s cubic-bezier(0.42, 0, 0.25, 1) infinite;
+}
+
+.animate-groom-arm {
+  transform-box: fill-box;
+  transform-origin: 80% 70%;
+  animation: groomArmGarland 4.8s cubic-bezier(0.42, 0, 0.25, 1) infinite;
+}
+
+.animate-bride-bow {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+  animation: brideBow 4.8s ease-in-out infinite;
+}
+
+.animate-groom-bow {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+  animation: groomBow 4.8s ease-in-out infinite;
+}
+
+.animate-varmala-heart {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: varmalaHeartRise 4.8s ease-in-out infinite;
+}
+
+.animate-garland-groom-neck {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: placedGarlandShowGroom 4.8s ease-in-out infinite;
+}
+
+.animate-garland-bride-neck {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: placedGarlandShowBride 4.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-gold-shimmer,
+  .animate-bob,
+  .animate-seal,
+  .animate-map-ping,
+  .animate-page-forward,
+  .animate-page-backward,
+  .animate-mandala,
+  .animate-mandala-reverse,
+  .animate-aura,
+  .animate-float3d,
+  .animate-sound-bar-1,
+  .animate-sound-bar-2,
+  .animate-sound-bar-3,
+  .animate-toran,
+  .animate-flame,
+  .animate-rays,
+  .animate-garland-left,
+  .animate-garland-right,
+  .animate-golden-flash,
+  .animate-ritual-pop,
+  .animate-dhol-bounce,
+  .animate-ken-burns,
+  .animate-bell-left,
+  .animate-bell-right,
+  .animate-heart-beat,
+  .animate-orbit-ring,
+  .animate-light-sweep,
+  .animate-sparkle-float,
+  .animate-bride-arm,
+  .animate-groom-arm,
+  .animate-bride-bow,
+  .animate-groom-bow,
+  .animate-varmala-heart,
+  .animate-garland-groom-neck,
+  .animate-garland-bride-neck {
+    animation: none !important;
+  }
+}
+
+/* 3D perspective helpers */
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
