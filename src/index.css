@@ -747,9 +747,43 @@
   .animate-groom-bow,
   .animate-varmala-heart,
   .animate-garland-groom-neck,
-  .animate-garland-bride-neck {
+  .animate-garland-bride-neck,
+  .animate-open-blink,
+  .animate-hand-point {
     animation: none !important;
   }
+}
+
+/* Smooth blinking highlight for Open Here badge */
+@keyframes openBlink {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(232, 203, 134, 0.7), 0 6px 18px -4px rgba(36, 7, 21, 0.55);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(1.05);
+    box-shadow: 0 0 18px 4px rgba(232, 203, 134, 0.85), 0 6px 18px -4px rgba(36, 7, 21, 0.55);
+  }
+}
+
+.animate-open-blink {
+  animation: openBlink 1.15s ease-in-out infinite;
+}
+
+/* Pointing hand nudge animation toward the M♥S seal */
+@keyframes handPointLeft {
+  0%, 100% {
+    transform: translateY(-50%) translateX(0);
+  }
+  50% {
+    transform: translateY(-50%) translateX(-7px);
+  }
+}
+
+.animate-hand-point {
+  animation: handPointLeft 0.9s ease-in-out infinite;
 }
 
 /* 3D perspective helpers */

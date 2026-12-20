@@ -14,14 +14,15 @@ import {
   Copy,
   ExternalLink,
   FileImage,
-  Film,
   Flame,
   Flower2,
   Heart,
+  HelpCircle,
   Home,
   MapPin,
   MessageCircle,
   Minus,
+  MousePointerClick,
   Navigation,
   Phone,
   Plus,
@@ -33,7 +34,6 @@ import {
   VolumeX,
   X,
 } from 'lucide-react';
-import WeddingVideoModal from './components/WeddingVideoModal';
 
 interface ColorSwatch {
   nameEn: string;
@@ -1008,11 +1008,11 @@ const WELCOME_GANPATI_BG = '/src/assets/images/ganpati_bappa_welcome_bg_17977059
 function WelcomeGate({
   isOpening,
   onEnter,
-  onOpenVideo,
+  onOpenTutorial,
 }: {
   isOpening: boolean;
   onEnter: () => void;
-  onOpenVideo: () => void;
+  onOpenTutorial: () => void;
 }) {
   const reducedMotion = usePrefersReducedMotion();
   const { tilt, onPointerMove, onPointerLeave } = useTilt3D(9, isOpening || reducedMotion);
@@ -1256,53 +1256,70 @@ function WelcomeGate({
 
           <GoldDivider className="w-32 my-0" />
 
-          {/* Compact Dashing Magnetic Wax Seal with Orbiting Golden Filigree Ring */}
-          <div className="flex flex-col items-center gap-0.5">
-            <div className="relative w-13 h-13 flex items-center justify-center">
-              <svg
-                viewBox="0 0 80 80"
-                className="absolute inset-0 w-full h-full animate-orbit-ring pointer-events-none"
-                fill="none"
-                aria-hidden="true"
-              >
-                <circle cx="40" cy="40" r="37" stroke="#A87419" strokeWidth="1.5" strokeDasharray="4 6" strokeOpacity="0.9" />
-                <circle cx="40" cy="3" r="2.8" fill="#B8801C" />
-                <circle cx="40" cy="77" r="2.5" fill="#B91C3C" />
-              </svg>
-              <div className="w-10 h-10 rounded-full btn-gold-shimmer animate-seal flex items-center justify-center border-2 border-[#FFF5DC] shadow-[0_6px_18px_-4px_rgba(128,82,20,0.55)]">
-                <span className="font-[var(--font-display)] text-[13px] font-bold tracking-wide text-[#FFFDF8] flex items-center gap-0.5">
-                  M
-                  <Heart className="w-2.5 h-2.5 fill-[#FFFDF8] text-[#FFFDF8]" />
-                  S
-                </span>
+          {/* Clear Tap-Here-to-Open Wax Seal with Pulsing Halo & Pointer Guide */}
+          <div className="flex flex-col items-center gap-1">
+            <div className="relative flex items-center justify-center">
+              <div className="relative w-14 h-14 flex items-center justify-center">
+                {/* Pulsing radar ripple showing unmistakably where to tap */}
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 rounded-full border-2 border-[#C49A45] animate-ping opacity-55 pointer-events-none"
+                />
+                <svg
+                  viewBox="0 0 80 80"
+                  className="absolute inset-0 w-full h-full animate-orbit-ring pointer-events-none"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <circle cx="40" cy="40" r="37" stroke="#A87419" strokeWidth="1.5" strokeDasharray="4 6" strokeOpacity="0.9" />
+                  <circle cx="40" cy="3" r="2.8" fill="#B8801C" />
+                  <circle cx="40" cy="77" r="2.5" fill="#B91C3C" />
+                </svg>
+                <div className="relative w-11 h-11 rounded-full btn-gold-shimmer animate-seal flex items-center justify-center border-2 border-[#FFF5DC] shadow-[0_6px_18px_-4px_rgba(128,82,20,0.6)]">
+                  <span className="font-[var(--font-display)] text-[14px] font-bold tracking-wide text-[#FFFDF8] flex items-center gap-0.5">
+                    M
+                    <Heart className="w-2.5 h-2.5 fill-[#FFFDF8] text-[#FFFDF8]" />
+                    S
+                  </span>
+                </div>
               </div>
+
+              {/* Animated pointing hand emoji nudging toward the golden seal */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-11 top-1/2 text-[26px] leading-none drop-shadow-[0_2px_4px_rgba(0,0,0,0.25)] animate-hand-point select-none"
+              >
+                👈
+              </span>
             </div>
-            <div className="flex flex-col items-center">
-              <span className="text-[11.5px] font-bold tracking-[0.14em] uppercase text-[#2A0818] animate-bob">
-                Tap to Open · निमंत्रण उघडा
+
+            <div className="flex flex-col items-center gap-0.5">
+              <span className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-[#240715] text-[#FFF7E6] border border-[#E8CB86] text-[11.5px] font-bold tracking-[0.08em] uppercase animate-open-blink">
+                <span aria-hidden="true" className="text-[13px] leading-none">👆</span>
+                <span>Open Here · इथे उघडा</span>
               </span>
               <span className="flex items-center gap-1 text-[10px] font-semibold text-[#5C2904]">
                 <Volume2 className="w-3 h-3 text-[#7A3804]" />
-                <span>With Music &amp; Blessings · संगीतासह शुभाशीर्वाद</span>
+                <span>Opens with Wedding Song · संगीतासह उघडा</span>
               </span>
             </div>
           </div>
         </div>
       </button>
 
-      {/* Bottom-Left Quick Video Invite Trigger */}
+      {/* Bottom-Left Opening Tutorial Button */}
       <button
         type="button"
         onClick={(e) => {
           e.stopPropagation();
-          onOpenVideo();
+          onOpenTutorial();
         }}
-        className={`absolute bottom-[68px] left-5 sm:bottom-12 sm:left-8 z-40 min-h-[34px] px-3 rounded-full bg-[#1B1016]/88 hover:bg-[#1B1016] border border-[#C49A45]/60 text-[#FFF4DC] text-[11px] font-semibold flex items-center gap-1.5 shadow-md backdrop-blur-sm active:scale-95 transition-all cursor-pointer ${
+        className={`absolute bottom-[68px] left-5 sm:bottom-12 sm:left-8 z-40 min-h-[34px] px-3 rounded-full bg-[#FFFDF8]/92 hover:bg-white border border-[#C49A45]/65 text-[#2D2926] text-[11px] font-semibold flex items-center gap-1.5 shadow-md backdrop-blur-sm active:scale-95 transition-all cursor-pointer ${
           isOpening ? 'opacity-0 pointer-events-none' : 'opacity-100'
         }`}
       >
-        <Film className="w-3.5 h-3.5 text-[#E8CB86] shrink-0" />
-        <span>Watch Video</span>
+        <HelpCircle className="w-3.5 h-3.5 text-[#8E5312] shrink-0" />
+        <span>How to Open</span>
       </button>
 
       {/* Bottom Corner Artist Signature */}
@@ -2231,13 +2248,11 @@ function PageThanks({
   onToast,
   onOpenCardModal,
   onOpenRsvpModal,
-  onOpenVideoModal,
 }: {
   onReplay: () => void;
   onToast: (msg: string) => void;
   onOpenCardModal: () => void;
   onOpenRsvpModal: () => void;
-  onOpenVideoModal: () => void;
 }) {
   const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
   const shareMessage = `You are warmly invited to the wedding of Madhav & Samiksha on Thursday, 11 Feb 2027 at 12:31 PM at Hanuman Mandir, Sawali, Tal. Kamalnagar, Dist. Bidar.\nचि. माधव व चि. सौ. कां. समिक्षा यांच्या शुभविवाहाचे सप्रेम निमंत्रण!`;
@@ -2353,15 +2368,6 @@ function PageThanks({
             >
               <CalendarPlus className="w-3.5 h-3.5 text-[#9E7120] shrink-0" />
               <span>Save Date (.ics) · तारीख जतन करा</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={onOpenVideoModal}
-              className="w-full min-h-[42px] px-4 rounded-full bg-[#1B1016] hover:bg-[#2A1822] border border-[#C49A45]/55 text-[#FFF7E6] text-xs font-semibold flex items-center justify-center gap-2 shadow-md active:scale-[0.98] transition-all cursor-pointer"
-            >
-              <Film className="w-3.5 h-3.5 text-[#E8CB86] shrink-0" />
-              <span>Invitation Video (18s) · निमंत्रण व्हिडिओ</span>
             </button>
 
             <button
@@ -2498,6 +2504,114 @@ function RsvpModal({ onClose, onToast }: { onClose: () => void; onToast: (msg: s
 }
 
 // =============================================================================
+// OPENING TUTORIAL MODAL (HOW TO OPEN & EXPLORE THE INVITATION)
+// =============================================================================
+function OpeningTutorialModal({
+  onClose,
+  onOpenInvitation,
+}: {
+  onClose: () => void;
+  onOpenInvitation: () => void;
+}) {
+  const steps = [
+    {
+      num: '1',
+      titleEn: 'Tap the Golden M ♥ S Seal',
+      titleMr: 'सोनेरी M ♥ S सीलवर टॅप करा',
+      descEn: 'Tap anywhere on the opening screen or the glowing golden seal to open the wedding doors and start the song.',
+      descMr: 'दरवाजे उघडण्यासाठी आणि लग्नगीत सुरू करण्यासाठी सोनेरी सीलवर किंवा स्क्रीनवर कुठेही टॅप करा.',
+    },
+    {
+      num: '2',
+      titleEn: 'Scroll Down to Explore',
+      titleMr: 'सर्व माहिती पाहण्यासाठी खाली स्क्रोल करा',
+      descEn: 'Scroll smoothly to view the live countdown, Muhurat, Haldi & Mehendi, Varmala, Telange Family, and Hanuman Mandir map.',
+      descMr: 'शुभ मुहूर्त, हळदी व मेहंदी, वरमाला, तेलंगे परिवार आणि लग्नस्थळाचा नकाशा पाहण्यासाठी खाली स्क्रोल करा.',
+    },
+    {
+      num: '3',
+      titleEn: 'Interact & Send Wishes',
+      titleMr: 'आशीर्वाद व उपस्थिती कळवा',
+      descEn: 'Pull down the Antarpat curtain, shower Akshata blessings, and tap "We are coming" to message us on WhatsApp.',
+      descMr: 'अंतरपाट खाली खेचा, अक्षता टाका आणि "आम्ही नक्की येतोय" वर टॅप करून WhatsApp वर कळवा.',
+    },
+  ];
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="How to open the invitation"
+      className="fixed inset-0 z-[85] bg-[#1E1019]/75 backdrop-blur-md flex items-center justify-center p-4"
+      onClick={onClose}
+    >
+      <div
+        className="relative w-full max-w-[400px] rounded-[28px] silk-glass p-5 sm:p-6 shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close tutorial"
+          className="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-[#FFFDF9]/90 border border-[#C49A45]/35 text-[#4D2C3E] flex items-center justify-center hover:bg-white cursor-pointer"
+        >
+          <X className="w-4 h-4" />
+        </button>
+
+        <div className="text-center">
+          <span className="text-[10px] font-semibold tracking-[0.22em] uppercase text-[#8E6B24]">
+            Quick Guide · मार्गदर्शन
+          </span>
+          <h3 className="font-[var(--font-display)] text-[27px] font-bold text-[#141414] leading-tight mt-0.5">
+            How to Open
+          </h3>
+          <p className="font-[var(--font-marathi)] text-xs font-semibold text-[#5E3A4D] mt-0.5">
+            निमंत्रण पत्रिका कशी उघडायची व पहायची
+          </p>
+          <GoldDivider className="w-32 my-3" />
+        </div>
+
+        <ol className="space-y-2.5 text-left">
+          {steps.map((s) => (
+            <li
+              key={s.num}
+              className="flex items-start gap-3 rounded-2xl bg-[#FFFDF9]/90 border border-[#C49A45]/35 p-3"
+            >
+              <span className="w-7 h-7 rounded-full btn-gold-shimmer text-[#FFFDF8] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                {s.num}
+              </span>
+              <div className="min-w-0">
+                <p className="text-xs font-bold text-[#141414] leading-snug">
+                  {s.titleEn}
+                </p>
+                <p className="font-[var(--font-marathi)] text-[11px] font-semibold text-[#8E5312] leading-snug">
+                  {s.titleMr}
+                </p>
+                <p className="text-[11px] text-[#4D2C3E] leading-relaxed mt-1">
+                  {s.descEn}
+                </p>
+                <p className="font-[var(--font-marathi)] text-[10.5px] text-[#6A455A] leading-snug mt-0.5">
+                  {s.descMr}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <button
+          type="button"
+          onClick={onOpenInvitation}
+          className="w-full min-h-[44px] mt-4 px-4 rounded-full bg-[#240715] hover:bg-[#3B1024] border border-[#E8CB86]/70 text-[#FFF7E6] text-xs font-bold tracking-wide flex items-center justify-center gap-2 shadow-md active:scale-[0.98] transition-all cursor-pointer"
+        >
+          <MousePointerClick className="w-4 h-4 text-[#E8CB86] shrink-0" />
+          <span>Open Invitation Now · निमंत्रण उघडा</span>
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// =============================================================================
 // LIGHTBOX MODAL FOR ORIGINAL PRINTED WEDDING CARD IMAGES
 // =============================================================================
 function PrintedCardModal({ onClose }: { onClose: () => void }) {
@@ -2565,44 +2679,7 @@ export default function App() {
   const [toast, setToast] = useState<string | null>(null);
   const [showCardModal, setShowCardModal] = useState(false);
   const [showRsvpModal, setShowRsvpModal] = useState(false);
-  const [showVideoModal, setShowVideoModal] = useState(false);
-
-  const syncVideoSong = useCallback((playing: boolean, restart = false) => {
-    const player = ytPlayerRef.current;
-    if (!player || !ytReadyRef.current || ytErrorRef.current) return;
-    try {
-      if (playing) {
-        wantsMusicRef.current = true;
-        if (restart) {
-          player.seekTo(SONG_START_SEC, true);
-        }
-        if (!mutedRef.current) {
-          player.unMute();
-          player.setVolume(88);
-          player.playVideo();
-        }
-      } else {
-        player.pauseVideo();
-      }
-    } catch {
-      // ignore player errors
-    }
-  }, []);
-
-  const openVideoModal = useCallback(() => {
-    wantsMusicRef.current = true;
-    setShowVideoModal(true);
-    syncVideoSong(true, true);
-  }, [syncVideoSong]);
-
-  const closeVideoModal = useCallback(() => {
-    setShowVideoModal(false);
-    if (entered && !mutedRef.current && wantsMusicRef.current) {
-      syncVideoSong(true, false);
-    } else {
-      syncVideoSong(false, false);
-    }
-  }, [entered, syncVideoSong]);
+  const [showTutorialModal, setShowTutorialModal] = useState(false);
 
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const sectionRefs = useRef<Array<HTMLElement | null>>([]);
@@ -2974,7 +3051,6 @@ export default function App() {
               onToast={triggerToast}
               onOpenCardModal={() => setShowCardModal(true)}
               onOpenRsvpModal={() => setShowRsvpModal(true)}
-              onOpenVideoModal={openVideoModal}
             />
           </section>
         </div>
@@ -3017,19 +3093,25 @@ export default function App() {
       </nav>
 
       {/* Full-Viewport Opening Welcome Website Hero */}
-      {!entered && <WelcomeGate isOpening={isOpening} onEnter={handleEnterWedding} onOpenVideo={openVideoModal} />}
+      {!entered && (
+        <WelcomeGate
+          isOpening={isOpening}
+          onEnter={handleEnterWedding}
+          onOpenTutorial={() => setShowTutorialModal(true)}
+        />
+      )}
 
       {showCardModal && <PrintedCardModal onClose={() => setShowCardModal(false)} />}
 
       {showRsvpModal && <RsvpModal onClose={() => setShowRsvpModal(false)} onToast={triggerToast} />}
 
-      {showVideoModal && (
-        <WeddingVideoModal
-          onClose={closeVideoModal}
-          onToast={triggerToast}
-          muted={muted}
-          onToggleMute={toggleSound}
-          onSyncSong={syncVideoSong}
+      {showTutorialModal && (
+        <OpeningTutorialModal
+          onClose={() => setShowTutorialModal(false)}
+          onOpenInvitation={() => {
+            setShowTutorialModal(false);
+            handleEnterWedding();
+          }}
         />
       )}
 
