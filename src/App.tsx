@@ -14,6 +14,7 @@ import {
   Copy,
   ExternalLink,
   FileImage,
+  Film,
   Flame,
   Flower2,
   Heart,
@@ -32,6 +33,7 @@ import {
   VolumeX,
   X,
 } from 'lucide-react';
+import WeddingVideoModal from './components/WeddingVideoModal';
 
 interface ColorSwatch {
   nameEn: string;
@@ -1003,7 +1005,15 @@ function TempleBell({ className = '' }: { className?: string }) {
 
 const WELCOME_GANPATI_BG = '/src/assets/images/ganpati_bappa_welcome_bg_1797705946916.jpg';
 
-function WelcomeGate({ isOpening, onEnter }: { isOpening: boolean; onEnter: () => void }) {
+function WelcomeGate({
+  isOpening,
+  onEnter,
+  onOpenVideo,
+}: {
+  isOpening: boolean;
+  onEnter: () => void;
+  onOpenVideo: () => void;
+}) {
   const reducedMotion = usePrefersReducedMotion();
   const { tilt, onPointerMove, onPointerLeave } = useTilt3D(9, isOpening || reducedMotion);
   const [imgFailed, setImgFailed] = useState(false);
@@ -1131,7 +1141,7 @@ function WelcomeGate({ isOpening, onEnter }: { isOpening: boolean; onEnter: () =
         onClick={onEnter}
         onPointerMove={onPointerMove}
         onPointerLeave={onPointerLeave}
-        aria-label="Welcome to the Marriage of Mahadev and Samiksha. Tap to enter and play background song."
+        aria-label="Welcome to the Marriage of Madhav and Samiksha. Tap to enter and play background song."
         className="absolute inset-0 z-30 w-full h-full flex flex-col items-center justify-between px-4 pt-7 pb-3 cursor-pointer focus:outline-none overflow-hidden"
         style={{
           transform: isOpening ? 'scale(1.16) rotateX(8deg)' : undefined,
@@ -1223,7 +1233,7 @@ function WelcomeGate({ isOpening, onEnter }: { isOpening: boolean; onEnter: () =
                 className="font-[var(--font-display)] text-[31px] font-bold text-[#141414] leading-none tracking-wide"
                 style={{ WebkitTextStroke: '0.45px #141414' }}
               >
-                Mahadev
+                Madhav
               </span>
               <Heart className="w-5 h-5 text-[#A61133] fill-[#D41442] animate-heart-beat shrink-0" />
               <span
@@ -1234,7 +1244,7 @@ function WelcomeGate({ isOpening, onEnter }: { isOpening: boolean; onEnter: () =
               </span>
             </div>
             <p className="font-[var(--font-marathi)] text-[13.5px] font-bold text-[#2D2926] mt-0.5">
-              चि. महादेव व चि. सौ. कां. समिक्षा
+              चि. माधव व चि. सौ. कां. समिक्षा
             </p>
             <p className="text-[11px] font-bold text-[#5C2904] mt-0.5 tabular-nums">
               11 Feb 2027 · 12:31 PM · Hanuman Mandir, Sawali
@@ -1280,6 +1290,21 @@ function WelcomeGate({ isOpening, onEnter }: { isOpening: boolean; onEnter: () =
         </div>
       </button>
 
+      {/* Bottom-Left Quick Video Invite Trigger */}
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          onOpenVideo();
+        }}
+        className={`absolute bottom-[68px] left-5 sm:bottom-12 sm:left-8 z-40 min-h-[34px] px-3 rounded-full bg-[#1B1016]/88 hover:bg-[#1B1016] border border-[#C49A45]/60 text-[#FFF4DC] text-[11px] font-semibold flex items-center gap-1.5 shadow-md backdrop-blur-sm active:scale-95 transition-all cursor-pointer ${
+          isOpening ? 'opacity-0 pointer-events-none' : 'opacity-100'
+        }`}
+      >
+        <Film className="w-3.5 h-3.5 text-[#E8CB86] shrink-0" />
+        <span>Watch Video</span>
+      </button>
+
       {/* Bottom Corner Artist Signature */}
       <span
         className={`pointer-events-none absolute bottom-[68px] right-6 sm:bottom-12 sm:right-8 z-40 font-[var(--font-display)] italic text-[11.5px] sm:text-xs font-semibold tracking-wider text-[#2D2926]/90 transition-opacity duration-300 ${
@@ -1321,16 +1346,16 @@ function downloadWeddingIcs() {
   const icsLines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Mahadev and Samiksha//Wedding Invitation//EN',
+    'PRODID:-//Madhav and Samiksha//Wedding Invitation//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
-    'UID:mahadev-samiksha-20270211@shubhvivaah',
+    'UID:madhav-samiksha-20270211@shubhvivaah',
     'DTSTAMP:20261219T120000Z',
     'DTSTART:20270211T070100Z',
     'DTEND:20270211T103000Z',
-    'SUMMARY:Shubh Vivaah — Mahadev & Samiksha (चि. महादेव व चि. सौ. कां. समिक्षा)',
-    'DESCRIPTION:Wedding ceremony of Mahadev (son of Sheshabai & Late Rajendrarao Shankarrao Telange, Sawali) and Samiksha (daughter of Sarita & Santosh Ganeshrao Waghmare, Peth, Latur). गुरुवार दि. ११/०२/२०२७ दुपारी १२:३१ वाजता.',
+    'SUMMARY:Shubh Vivaah — Madhav & Samiksha (चि. माधव व चि. सौ. कां. समिक्षा)',
+    'DESCRIPTION:Wedding ceremony of Madhav (son of Sheshabai & Late Rajendrarao Shankarrao Telange, Sawali) and Samiksha (daughter of Sarita & Santosh Ganeshrao Waghmare, Peth, Latur). गुरुवार दि. ११/०२/२०२७ दुपारी १२:३१ वाजता.',
     `LOCATION:${WEDDING.venueFull}`,
     'STATUS:CONFIRMED',
     'END:VEVENT',
@@ -1341,7 +1366,7 @@ function downloadWeddingIcs() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'mahadev-samiksha-wedding.ics';
+  a.download = 'madhav-samiksha-wedding.ics';
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
@@ -1409,10 +1434,10 @@ function PageInvite({ onNext, onOpenCardModal }: { onNext: () => void; onOpenCar
               Groom · वर
             </span>
             <h1 className="font-[var(--font-display)] text-[32px] leading-[1.05] font-bold text-[#141414]">
-              Mahadev Telange
+              Madhav Telange
             </h1>
             <p className="font-[var(--font-marathi)] text-[15.5px] font-bold text-[#2D2926]">
-              चि. महादेव (जेष्ठ चिरंजीव)
+              चि. माधव (जेष्ठ चिरंजीव)
             </p>
             <p className="font-[var(--font-marathi)] text-[11px] font-semibold leading-relaxed text-[#3E1A2D]">
               गं.भा. शेषाबाई कै. राजेंद्रराव शंकरराव तेलंगे
@@ -1548,7 +1573,7 @@ function PageDate({ onToast, onBurst }: { onToast: (msg: string) => void; onBurs
         <span className="text-[10px] font-semibold tracking-[0.26em] uppercase text-[#8E6B24]">
           Antarpat Reveal · शुभ मुहूर्त
         </span>
-        <h2 className="font-[var(--font-display)] text-[31px] font-semibold leading-tight text-[#3B2230] mt-0.5">
+        <h2 className="font-[var(--font-display)] text-[31px] font-bold leading-tight text-[#E0A100] drop-shadow-[0_1px_1.5px_rgba(59,34,48,0.3)] mt-0.5">
           Save the Date
         </h2>
         <p className="font-[var(--font-marathi)] text-xs font-semibold text-[#6E445A]">
@@ -1766,8 +1791,8 @@ function PageEvents() {
         <span className="text-[10px] font-semibold tracking-[0.26em] uppercase text-[#8E6B24]">
           Schedule · कार्यक्रम पत्रिका
         </span>
-        <h2 className="font-[var(--font-display)] text-[30px] font-semibold leading-tight text-[#3B2230]">
-          Festivities · विवाह सोहळे
+        <h2 className="font-[var(--font-display)] text-[30px] font-bold leading-tight text-[#E0A100] drop-shadow-[0_1px_1.5px_rgba(59,34,48,0.3)]">
+          Festivities · <span className="font-[var(--font-marathi)]">विवाह सोहळे</span>
         </h2>
         <p className="text-[11px] text-[#7E5E6F] mt-0.5">Swipe cards or tap arrows · कार्ड स्वाइप करा</p>
       </div>
@@ -1923,7 +1948,7 @@ function PageVarmala({
         <span className="text-[10px] font-semibold tracking-[0.26em] uppercase text-[#8E6B24]">
           Sacred Union · शुभविवाह सोहळा
         </span>
-        <h2 className="font-[var(--font-display)] text-[30px] font-semibold leading-tight text-[#3B2230]">
+        <h2 className="font-[var(--font-display)] text-[30px] font-bold leading-tight text-[#E0A100] drop-shadow-[0_1px_1.5px_rgba(59,34,48,0.3)]">
           Varmala &amp; Akshata
         </h2>
       </div>
@@ -1979,8 +2004,8 @@ function PageFamily({ onOpenCardModal }: { onOpenCardModal: () => void }) {
         <span className="text-[10px] font-semibold tracking-[0.26em] uppercase text-[#8E6B24]">
           With Love From · आपले विनीत
         </span>
-        <h2 className="font-[var(--font-display)] text-[29px] font-semibold leading-tight text-[#3B2230]">
-          Telange Family · तेलंगे परिवार
+        <h2 className="font-[var(--font-display)] text-[29px] font-bold leading-tight text-[#E0A100] drop-shadow-[0_1px_1.5px_rgba(59,34,48,0.3)]">
+          Telange Family · <span className="font-[var(--font-marathi)]">तेलंगे परिवार</span>
         </h2>
       </div>
 
@@ -2102,7 +2127,7 @@ function PageVenue({ onToast }: { onToast: (msg: string) => void }) {
         <span className="text-[10px] font-semibold tracking-[0.26em] uppercase text-[#8E6B24]">
           Directions · मार्गदर्शक
         </span>
-        <h2 className="font-[var(--font-display)] text-[30px] font-semibold leading-tight text-[#3B2230]">
+        <h2 className="font-[var(--font-display)] text-[30px] font-bold leading-tight text-[#E0A100] drop-shadow-[0_1px_1.5px_rgba(59,34,48,0.3)]">
           How to Reach
         </h2>
         <p className="font-[var(--font-marathi)] text-sm font-semibold text-[#6E445A]">
@@ -2206,14 +2231,16 @@ function PageThanks({
   onToast,
   onOpenCardModal,
   onOpenRsvpModal,
+  onOpenVideoModal,
 }: {
   onReplay: () => void;
   onToast: (msg: string) => void;
   onOpenCardModal: () => void;
   onOpenRsvpModal: () => void;
+  onOpenVideoModal: () => void;
 }) {
   const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
-  const shareMessage = `You are warmly invited to the wedding of Mahadev & Samiksha on Thursday, 11 Feb 2027 at 12:31 PM at Hanuman Mandir, Sawali, Tal. Kamalnagar, Dist. Bidar.\nचि. महादेव व चि. सौ. कां. समिक्षा यांच्या शुभविवाहाचे सप्रेम निमंत्रण!`;
+  const shareMessage = `You are warmly invited to the wedding of Madhav & Samiksha on Thursday, 11 Feb 2027 at 12:31 PM at Hanuman Mandir, Sawali, Tal. Kamalnagar, Dist. Bidar.\nचि. माधव व चि. सौ. कां. समिक्षा यांच्या शुभविवाहाचे सप्रेम निमंत्रण!`;
   const whatsappShareHref = `https://wa.me/?text=${encodeURIComponent(`${shareMessage}\n${shareUrl}`)}`;
 
   const handleShareInvite = async () => {
@@ -2221,7 +2248,7 @@ function PageThanks({
     if (typeof navigator !== 'undefined' && navigator.share) {
       try {
         await navigator.share({
-          title: 'Shubh Vivaah — Mahadev & Samiksha',
+          title: 'Shubh Vivaah — Madhav & Samiksha',
           text: shareMessage,
           url: shareUrl,
         });
@@ -2274,10 +2301,10 @@ function PageThanks({
           <GoldDivider className="w-36 my-3.5" />
 
           <p className="font-[var(--font-display)] text-xl font-bold text-[#141414]">
-            Mahadev &amp; Samiksha
+            Madhav &amp; Samiksha
           </p>
           <p className="font-[var(--font-marathi)] text-xs font-medium text-[#2D2926]">
-            चि. महादेव व चि. सौ. कां. समिक्षा · ११ फेब्रुवारी २०२७
+            चि. माधव व चि. सौ. कां. समिक्षा · ११ फेब्रुवारी २०२७
           </p>
 
           <div className="w-full flex flex-col gap-2 mt-5 px-2">
@@ -2330,6 +2357,15 @@ function PageThanks({
 
             <button
               type="button"
+              onClick={onOpenVideoModal}
+              className="w-full min-h-[42px] px-4 rounded-full bg-[#1B1016] hover:bg-[#2A1822] border border-[#C49A45]/55 text-[#FFF7E6] text-xs font-semibold flex items-center justify-center gap-2 shadow-md active:scale-[0.98] transition-all cursor-pointer"
+            >
+              <Film className="w-3.5 h-3.5 text-[#E8CB86] shrink-0" />
+              <span>Invitation Video (18s) · निमंत्रण व्हिडिओ</span>
+            </button>
+
+            <button
+              type="button"
               onClick={onOpenCardModal}
               className="w-full min-h-[40px] px-4 rounded-full border border-[#C49A45]/50 bg-[#FFFDF9]/85 text-[#4D2C3E] text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-transform cursor-pointer"
             >
@@ -2362,8 +2398,8 @@ function RsvpModal({ onClose, onToast }: { onClose: () => void; onToast: (msg: s
   const cleanName = guestName.trim();
   const rsvpMessage =
     status === 'attending'
-      ? `Namaskar! ${cleanName ? `I am ${cleanName}. ` : ''}We are coming! / आम्ही नक्की येतोय!\nEvent: Mahadev & Samiksha Wedding — 11 Feb 2027, 12:31 PM at Hanuman Mandir, Sawali.`
-      : `Namaskar! ${cleanName ? `I am ${cleanName}. ` : ''}Sorry, we won't be able to attend in person, sending warm blessings to Mahadev & Samiksha! / क्षमस्व, उपस्थित राहता येणार नाही. शुभाशीर्वाद!`;
+      ? `Namaskar! ${cleanName ? `I am ${cleanName}. ` : ''}We are coming! / आम्ही नक्की येतोय!\nEvent: Madhav & Samiksha Wedding — 11 Feb 2027, 12:31 PM at Hanuman Mandir, Sawali.`
+      : `Namaskar! ${cleanName ? `I am ${cleanName}. ` : ''}Sorry, we won't be able to attend in person, sending warm blessings to Madhav & Samiksha! / क्षमस्व, उपस्थित राहता येणार नाही. शुभाशीर्वाद!`;
 
   const whatsappRsvpUrl = `https://wa.me/918149525392?text=${encodeURIComponent(rsvpMessage)}`;
 
@@ -2529,6 +2565,44 @@ export default function App() {
   const [toast, setToast] = useState<string | null>(null);
   const [showCardModal, setShowCardModal] = useState(false);
   const [showRsvpModal, setShowRsvpModal] = useState(false);
+  const [showVideoModal, setShowVideoModal] = useState(false);
+
+  const syncVideoSong = useCallback((playing: boolean, restart = false) => {
+    const player = ytPlayerRef.current;
+    if (!player || !ytReadyRef.current || ytErrorRef.current) return;
+    try {
+      if (playing) {
+        wantsMusicRef.current = true;
+        if (restart) {
+          player.seekTo(SONG_START_SEC, true);
+        }
+        if (!mutedRef.current) {
+          player.unMute();
+          player.setVolume(88);
+          player.playVideo();
+        }
+      } else {
+        player.pauseVideo();
+      }
+    } catch {
+      // ignore player errors
+    }
+  }, []);
+
+  const openVideoModal = useCallback(() => {
+    wantsMusicRef.current = true;
+    setShowVideoModal(true);
+    syncVideoSong(true, true);
+  }, [syncVideoSong]);
+
+  const closeVideoModal = useCallback(() => {
+    setShowVideoModal(false);
+    if (entered && !mutedRef.current && wantsMusicRef.current) {
+      syncVideoSong(true, false);
+    } else {
+      syncVideoSong(false, false);
+    }
+  }, [entered, syncVideoSong]);
 
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const sectionRefs = useRef<Array<HTMLElement | null>>([]);
@@ -2817,7 +2891,7 @@ export default function App() {
           onClick={() => navigateTo(0)}
           className="font-[var(--font-display)] text-lg sm:text-xl font-bold tracking-wide text-[#141414] whitespace-nowrap shrink-0 cursor-pointer"
         >
-          Mahadev &amp; Samiksha
+          Madhav &amp; Samiksha
         </button>
 
         {/* Desktop horizontal website navigation links */}
@@ -2900,6 +2974,7 @@ export default function App() {
               onToast={triggerToast}
               onOpenCardModal={() => setShowCardModal(true)}
               onOpenRsvpModal={() => setShowRsvpModal(true)}
+              onOpenVideoModal={openVideoModal}
             />
           </section>
         </div>
@@ -2942,11 +3017,21 @@ export default function App() {
       </nav>
 
       {/* Full-Viewport Opening Welcome Website Hero */}
-      {!entered && <WelcomeGate isOpening={isOpening} onEnter={handleEnterWedding} />}
+      {!entered && <WelcomeGate isOpening={isOpening} onEnter={handleEnterWedding} onOpenVideo={openVideoModal} />}
 
       {showCardModal && <PrintedCardModal onClose={() => setShowCardModal(false)} />}
 
       {showRsvpModal && <RsvpModal onClose={() => setShowRsvpModal(false)} onToast={triggerToast} />}
+
+      {showVideoModal && (
+        <WeddingVideoModal
+          onClose={closeVideoModal}
+          onToast={triggerToast}
+          muted={muted}
+          onToggleMute={toggleSound}
+          onSyncSong={syncVideoSong}
+        />
+      )}
 
       {toast && (
         <div role="status" aria-live="polite" className="fixed bottom-[76px] md:bottom-8 left-1/2 z-[70] px-4 py-2 rounded-full bg-[#3B2230]/95 text-[#FFFDF8] text-xs font-medium shadow-xl whitespace-nowrap border border-[#C49A45]/45 animate-toast flex items-center gap-1.5">
